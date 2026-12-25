@@ -1,0 +1,30 @@
+{% extends "admin/base_admin.html" %}
+{% block admin %}
+<h1>Dashboard</h1>
+<div class="stat-cards">
+  <div class="stat"><span>{{ total }}</span>Total Articles</div>
+  <div class="stat"><span>{{ views }}</span>Total Page Views</div>
+  <div class="stat"><span>{{ imps|sum(attribute='count') if imps else 0 }}</span>Ad Impressions</div>
+</div>
+<div class="two-col">
+  <div class="panel">
+    <h3>Top Articles by Views</h3>
+    <table class="admin-table">
+      <tr><th>Article</th><th>Views</th></tr>
+      {% for t in top %}
+      <tr><td>{{ t['title'] }}</td><td>{{ t['views'] }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="panel">
+    <h3>Ad Slot Impressions</h3>
+    <table class="admin-table">
+      <tr><th>Slot</th><th>Impressions</th></tr>
+      {% for i in imps %}
+      <tr><td>{{ i['slot'] }}</td><td>{{ i['count'] }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="hint">Impressions are counted each time a slot renders on a page. Paste your real Adsterra codes under “Ad Codes”.</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "admin/base_admin.html" %}
+{% block admin %}
+<h1>{{ 'Edit Article' if a else 'New Article' }}</h1>
+<form class="admin-form" method="post">
+  <label>Title</label>
+  <input type="text" name="title" required value="{{ a['title'] if a else '' }}">
+
+  <label>Category</label>
+  <select name="category">
+    {% for c in CATEGORIES %}
+    <option value="{{ c }}" {{ 'selected' if a and a['category']==c }}>{{ c|capitalize }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Image URL (paste any image link, e.g. https://picsum.photos/seed/any/1200/700)</label>
+  <input type="url" name="image_url" required value="{{ a['image_url'] if a else 'https://picsum.photos/seed/new/1200/700' }}">
+
+  <label>Excerpt (short summary shown on homepage)</label>
+  <textarea name="excerpt" rows="3" required>{{ a['excerpt'] if a else '' }}</textarea>
+
+  <label>Full Article Body (separate paragraphs with a blank line)</label>
+  <textarea name="body" rows="14" required>{{ a['body'] if a else '' }}</textarea>
+
+  <button class="btn" type="submit">{{ 'Save Changes' if a else 'Publish Article' }}</button>
+  <a class="btn ghost" href="{{ url_for('admin_posts') }}">Cancel</a>
+</form>
+{% endblock %}

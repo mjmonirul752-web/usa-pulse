@@ -1,1 +1,31 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — USA Pulse</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-body">
+<nav class="admin-nav">
+  <div class="wrap nav-inner">
+    <span class="admin-brand">USA Pulse Admin</span>
+    <ul class="admin-links">
+      <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+      <li><a href="{{ url_for('admin_posts') }}">Articles</a></li>
+      <li><a href="{{ url_for('admin_ads') }}">Ad Codes</a></li>
+      <li><a href="{{ url_for('admin_password') }}">Change Password</a></li>
+      <li><a href="{{ url_for('home') }}" target="_blank">View Site</a></li>
+      <li><a href="{{ url_for('admin_logout') }}" class="danger">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="admin-wrap wrap">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block admin %}{% endblock %}
+</div>
+</body>
+</html>

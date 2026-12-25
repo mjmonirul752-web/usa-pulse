@@ -1,0 +1,29 @@
+{% extends "admin/base_admin.html" %}
+{% block admin %}
+<div class="head-row">
+  <h1>Articles</h1>
+  <a class="btn" href="{{ url_for('post_new') }}">+ New Article</a>
+</div>
+<form class="admin-search" method="get">
+  <input type="text" name="q" placeholder="Search articles..." value="{{ q }}">
+  <button class="btn small" type="submit">Search</button>
+</form>
+<table class="admin-table wide">
+  <tr><th>ID</th><th>Title</th><th>Category</th><th>Views</th><th>Actions</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r['id'] }}</td>
+    <td><a href="{{ url_for('article', slug=r['slug']) }}" target="_blank">{{ r['title'] }}</a></td>
+    <td>{{ r['category'] }}</td>
+    <td>{{ r['views'] }}</td>
+    <td class="actions">
+      <a class="btn small" href="{{ url_for('post_edit', aid=r['id']) }}">Edit</a>
+      <form method="post" action="{{ url_for('post_delete', aid=r['id']) }}"
+            onsubmit="return confirm('Delete this article?')">
+        <button class="btn small danger" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

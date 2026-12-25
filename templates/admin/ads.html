@@ -1,0 +1,18 @@
+{% extends "admin/base_admin.html" %}
+{% block admin %}
+<h1>Ad Code Management (Adsterra / AdSense)</h1>
+<p class="hint">For every slot below, paste the full ad code snippet you get from your Adsterra account
+(it starts with <code>&lt;script&gt;</code> or <code>&lt;iframe&gt;</code>). Save — the ad appears on the site immediately.
+Clear the box and save to go back to the placeholder.</p>
+<div class="ad-admin-list">
+  {% for slot, desc in slots %}
+  <form class="ad-slot-form" method="post">
+    <h3>{{ slot }} — <small>{{ desc }}</small></h3>
+    <p class="slot-meta">Impressions so far: <strong>{{ imps.get(slot, 0) }}</strong></p>
+    <input type="hidden" name="slot" value="{{ slot }}">
+    <textarea name="code" rows="5" placeholder="Paste your Adsterra ad code here...">{{ codes.get(slot, '') }}</textarea>
+    <button class="btn" type="submit">Save “{{ slot }}”</button>
+  </form>
+  {% endfor %}
+</div>
+{% endblock %}
