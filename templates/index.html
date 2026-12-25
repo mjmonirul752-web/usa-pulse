@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+{% if featured %}
+<section class="hero">
+  <a href="{{ url_for('article', slug=featured['slug']) }}" class="hero-img-link">
+    <img class="hero-img" src="{{ featured['image_url'] }}" alt="{{ featured['title'] }}">
+    <span class="cat-badge">{{ featured['category']|capitalize }}</span>
+  </a>
+  <div class="hero-text">
+    <h1><a href="{{ url_for('article', slug=featured['slug']) }}">{{ featured['title'] }}</a></h1>
+    <p class="excerpt">{{ featured['excerpt'] }}</p>
+    <div class="meta">{{ featured['published_at'] }} · {{ featured['views'] }} views</div>
+  </div>
+</section>
+{% endif %}
+<div class="layout">
+  <div class="main-col">
+    <h2 class="sec-title">Latest News</h2>
+    <div class="grid">
+      {% for a in latest %}
+      <article class="card">
+        <a href="{{ url_for('article', slug=a['slug']) }}">
+          <img src="{{ a['image_url'] }}" alt="{{ a['title'] }}" loading="lazy">
+        </a>
+        <div class="card-body">
+          <span class="cat-badge small">{{ a['category']|capitalize }}</span>
+          <h3><a href="{{ url_for('article', slug=a['slug']) }}">{{ a['title'] }}</a></h3>
+          <p>{{ a['excerpt'] }}</p>
+          <div class="meta">{{ a['published_at'] }}</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% for cat, rows in sections.items() %}
+    <h2 class="sec-title"><a href="{{ url_for('category', cat=cat) }}">{{ cat|capitalize }}</a></h2>
+    <div class="grid">
+      {% for a in rows %}
+      <article class="card">
+        <a href="{{ url_for('article', slug=a['slug']) }}">
+          <img src="{{ a['image_url'] }}" alt="{{ a['title'] }}" loading="lazy">
+        </a>
+        <div class="card-body">
+          <h3><a href="{{ url_for('article', slug=a['slug']) }}">{{ a['title'] }}</a></h3>
+          <div class="meta">{{ a['published_at'] }}</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  <aside class="sidebar">
+    <div class="ad-box">{{ ad_side_top|safe }}</div>
+    <div class="trend-box">
+      <h4>Trending</h4>
+      <ol>
+        {% for a in latest[:5] %}
+        <li><a href="{{ url_for('article', slug=a['slug']) }}">{{ a['title'] }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="ad-box">{{ ad_side_bot|safe }}</div>
+  </aside>
+</div>
+{% endblock %}

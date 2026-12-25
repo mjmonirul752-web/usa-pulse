@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}USA Pulse — Breaking US News{% endblock %}</title>
+<meta name="description" content="USA Pulse: breaking news, politics, business, tech, sports and entertainment from across the United States.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar-inner">
+    <div class="date">{{ "December 25, 2026" }}</div>
+    <div class="tagline">TRUSTED AMERICAN NEWS · UPDATED DAILY</div>
+  </div>
+</header>
+<nav class="navbar">
+  <div class="wrap nav-inner">
+    <a class="logo" href="/">USA<span>Pulse</span></a>
+    <button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+    <ul class="nav-links">
+      {% for c in CATEGORIES %}
+      <li><a href="{{ url_for('category', cat=c) }}">{{ c|capitalize }}</a></li>
+      {% endfor %}
+    </ul>
+    <form class="search" action="/search" method="get">
+      <input type="text" name="q" placeholder="Search news..." value="{{ request.args.get('q','') }}">
+      <button type="submit">&#128269;</button>
+    </form>
+  </div>
+</nav>
+<main class="wrap">
+  <div class="ad-strip">{{ ad_header|safe }}</div>
+  {% with messages = get_flashed_messages() %}
+    {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+  <div class="ad-strip">{{ ad_bottom|safe }}</div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-logo">USA<span>Pulse</span></div>
+    <p>Independent American news. All demo content is for demonstration purposes.</p>
+    <nav class="foot-cats">
+      {% for c in CATEGORIES %}
+      <a href="{{ url_for('category', cat=c) }}">{{ c|capitalize }}</a>
+      {% endfor %}
+    </nav>
+    <p class="copy">&copy; 2026 USA Pulse. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

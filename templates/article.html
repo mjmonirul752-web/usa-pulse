@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ a['title'] }} — USA Pulse{% endblock %}
+{% block content %}
+<div class="layout article-layout">
+  <div class="main-col">
+    <article class="article">
+      <span class="cat-badge">{{ a['category']|capitalize }}</span>
+      <h1 class="article-title">{{ a['title'] }}</h1>
+      <div class="meta">{{ a['published_at'] }} · {{ a['views'] }} views</div>
+      <img class="article-img" src="{{ a['image_url'] }}" alt="{{ a['title'] }}">
+      <p class="excerpt">{{ a['excerpt'] }}</p>
+      <div class="article-body">{{ body_html|safe }}</div>
+    </article>
+    <section class="related">
+      <h2 class="sec-title">Related Stories</h2>
+      <div class="grid">
+        {% for r in related %}
+        <article class="card">
+          <a href="{{ url_for('article', slug=r['slug']) }}">
+            <img src="{{ r['image_url'] }}" alt="{{ r['title'] }}" loading="lazy">
+          </a>
+          <div class="card-body">
+            <h3><a href="{{ url_for('article', slug=r['slug']) }}">{{ r['title'] }}</a></h3>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+  <aside class="sidebar">
+    <div class="ad-box">{{ ad_side_top|safe }}</div>
+    <div class="trend-box">
+      <h4>More in {{ a['category']|capitalize }}</h4>
+      <ol>
+        {% for r in related %}
+        <li><a href="{{ url_for('article', slug=r['slug']) }}">{{ r['title'] }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="ad-box">{{ ad_side_bot|safe }}</div>
+  </aside>
+</div>
+{% endblock %}

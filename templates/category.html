@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ cat|capitalize }} — USA Pulse{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ cat|capitalize }} News</h1>
+<div class="layout">
+  <div class="main-col">
+    {% if rows %}
+    <div class="grid">
+      {% for a in rows %}
+      <article class="card">
+        <a href="{{ url_for('article', slug=a['slug']) }}">
+          <img src="{{ a['image_url'] }}" alt="{{ a['title'] }}" loading="lazy">
+        </a>
+        <div class="card-body">
+          <span class="cat-badge small">{{ a['category']|capitalize }}</span>
+          <h3><a href="{{ url_for('article', slug=a['slug']) }}">{{ a['title'] }}</a></h3>
+          <p>{{ a['excerpt'] }}</p>
+          <div class="meta">{{ a['published_at'] }} · {{ a['views'] }} views</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">No articles in this category yet — add some in the admin panel.</p>
+    {% endif %}
+  </div>
+  <aside class="sidebar">
+    <div class="ad-box">{{ ad_side_top|safe }}</div>
+    <div class="ad-box">{{ ad_side_bot|safe }}</div>
+  </aside>
+</div>
+{% endblock %}
